@@ -1,8 +1,8 @@
 import { Contact, Message } from '../types/chat';
 import { initialContacts, initialMessages } from '../data/mockData';
 
-const CONTACTS_KEY = 'wa_web_contacts_v11';
-const MESSAGES_KEY = 'wa_web_messages_v11';
+const CONTACTS_KEY = 'wa_web_contacts_v12';
+const MESSAGES_KEY = 'wa_web_messages_v12';
 
 export const storage = {
   getContacts: (): Contact[] => {
@@ -22,6 +22,7 @@ export const storage = {
         'wa_web_contacts_v8',
         'wa_web_contacts_v9',
         'wa_web_contacts_v10',
+        'wa_web_contacts_v11',
         'wa_web_messages_v1',
         'wa_web_messages_v2',
         'wa_web_messages_v3',
@@ -32,6 +33,7 @@ export const storage = {
         'wa_web_messages_v8',
         'wa_web_messages_v9',
         'wa_web_messages_v10',
+        'wa_web_messages_v11',
       ];
       legacyKeys.forEach((key) => {
         try {
