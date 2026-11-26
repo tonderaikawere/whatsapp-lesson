@@ -660,76 +660,156 @@ async function handleDev(text: string): Promise<string> {
   const norm = normalizeQuery(text);
 
   if (/^(hi|hello|hey|hie)/i.test(norm)) {
-    return "Hey! Dev Web Mentor here. What are we building or debugging today?";
+    return "Hey! 👨🏾‍💻 Dev Web Mentor here. Ready to write clean, responsive code! What are we building or debugging today?";
   }
 
   if (/^(how are you|how r u)/i.test(norm)) {
-    return "Doing great and ready to write some clean code! What coding question do you have?";
+    return "I'm doing great, terminal is green and zero console errors! 🚀 What coding challenge are you working on?";
   }
 
   if (/^(can i ask|i have a question)/i.test(norm)) {
-    return "Yes, absolutely! Ask any programming or web development question. What do you need help with?";
+    return "Yes, absolutely! Ask any programming, layout, or JavaScript question. Paste code or describe what you want to build.";
   }
 
-  if (/what is html|html basics|explain html/i.test(norm)) {
-    return `**HTML (HyperText Markup Language)** is the standard markup language used to build the skeleton of every website.
+  if (/who are you|what do you do/i.test(norm)) {
+    return "I am Dev, your interactive web engineering mentor. I guide you through mastering semantic HTML5, responsive CSS3 (Flexbox & Grid), modern JavaScript (ES6+), and building fast web interfaces.";
+  }
 
-Example:
+  if (/what is html|html basics|explain html|html5/i.test(norm)) {
+    return `**HTML5 (HyperText Markup Language)** provides the semantic structure for the web.
+
+Here is a clean, modern HTML5 boilerplate:
 \`\`\`html
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>My First Website</title>
-  </head>
-  <body>
-    <h1>Hello World!</h1>
-    <p>This is a paragraph of text.</p>
-    <a href="https://tonde-portfolio.vercel.app">Visit Tonde's Portfolio</a>
-  </body>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Web Page</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Welcome to My Website</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <p>Clean semantic tags improve accessibility and SEO rankings!</p>
+  </main>
+</body>
 </html>
 \`\`\`
 
-Key rules:
-• Elements use opening and closing tags (\`<h1>...</h1>\`).
-• Attributes provide extra data like \`href\` in links or \`src\` in images.
-• Semantic tags like \`<header>\`, \`<main>\`, and \`<footer>\` make your site clean and SEO-friendly.`;
+Want to learn how to add CSS styling or interactive JavaScript to this?`;
   }
 
-  if (/what is css|css basics|style|center a div/i.test(norm)) {
+  if (/what is css|css basics|style|center a div|flexbox|grid/i.test(norm)) {
     if (/center a div/i.test(norm)) {
-      return `To center a div in modern CSS, use Flexbox on the parent:
+      return `Here are the 2 best ways to center a div in modern CSS:
+
+**1. Using Flexbox (Most common):**
 \`\`\`css
 .parent {
   display: flex;
-  justify-content: center; /* Horizontally */
-  align-items: center;     /* Vertically */
+  justify-content: center; /* Horizontal alignment */
+  align-items: center;     /* Vertical alignment */
+  min-height: 100vh;
+}
+\`\`\`
+
+**2. Using CSS Grid (Shortest):**
+\`\`\`css
+.parent {
+  display: grid;
+  place-items: center;
   min-height: 100vh;
 }
 \`\`\``;
     }
-    return `**CSS (Cascading Style Sheets)** controls the design, layout, and responsiveness of your HTML.
+
+    if (/grid/i.test(norm)) {
+      return `**CSS Grid** is built for 2-dimensional layouts (rows and columns simultaneously):
 \`\`\`css
-body {
-  font-family: system-ui, sans-serif;
-  margin: 0;
-  padding: 20px;
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
 }
-.btn {
-  background-color: #008069;
-  color: white;
-  padding: 10px 20px;
+\`\`\`
+This creates an automatically responsive multi-column layout without media queries!`;
+    }
+
+    return `**CSS3 (Cascading Style Sheets)** controls presentation, colors, typography, and responsive layouts:
+\`\`\`css
+:root {
+  --primary-color: #008069;
+  --bg-color: #f0f2f5;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-color);
+}
+
+.button {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  padding: 10px 24px;
   border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.button:hover {
+  opacity: 0.9;
 }
 \`\`\``;
   }
 
-  if (/what is javascript|what is js/i.test(norm)) {
-    return `**JavaScript** is the programming language that makes web pages interactive and dynamic:
+  if (/what is javascript|what is js|fetch|async|await|event/i.test(norm)) {
+    return `**JavaScript (JS)** brings web pages to life with interactivity, API calls, and logic:
+
 \`\`\`javascript
-const button = document.querySelector('button');
-button.addEventListener('click', () => {
-  alert('Button was clicked!');
-});
+// Fetching data from a REST API asynchronously
+async function loadUserData() {
+  try {
+    const res = await fetch('https://api.github.com/users/tonderaikawere');
+    const user = await res.json();
+    console.log('User Name:', user.name);
+    console.log('Public Repos:', user.public_repos);
+  } catch (error) {
+    console.error('Fetch failed:', error);
+  }
+}
+
+// Handling button clicks
+document.querySelector('#loadBtn')?.addEventListener('click', loadUserData);
+\`\`\`
+
+What JavaScript concept would you like to build next?`;
+  }
+
+  if (/react|next|component|state|hook/i.test(norm)) {
+    return `In **React & Next.js**, user interfaces are built from reusable components that manage state:
+\`\`\`tsx
+'use client';
+import { useState } from 'react';
+
+export default function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div style={{ textAlign: 'center', padding: 20 }}>
+      <h2>Count: {count}</h2>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
+    </div>
+  );
+}
 \`\`\``;
   }
 
@@ -737,12 +817,12 @@ button.addEventListener('click', () => {
   const searchResult = await searchWebKnowledge(text);
   if (searchResult) return searchResult;
 
-  return `In web development:
-• HTML = Structure
-• CSS = Style & responsiveness
-• JavaScript = Interactivity
+  return `In modern web development:
+• **HTML:** The semantic skeleton
+• **CSS:** The responsive visual presentation
+• **JavaScript:** Dynamic behavior, state, and API integration
 
-What component or code snippet are you working on right now?`;
+Tell me what component you want to build (e.g. navigation bar, modal, contact form, dark mode toggle) and I will write the code for you!`;
 }
 
 // ==========================================
@@ -752,19 +832,19 @@ function handlePrisca(text: string): string {
   const norm = normalizeQuery(text);
 
   if (/^(hi|hello|hey|hie)/i.test(norm)) {
-    return "Hello sunshine! 🌸 How are you doing today?";
+    return "Hello sunshine! 🌸✨ How are you doing today? Seeing your message just made my day brighter!";
   }
 
   if (/^(how are you|how r u)/i.test(norm)) {
-    return "I'm doing wonderfully, thank you! Feeling full of joy. How has your day been? 🥰";
+    return "I am doing wonderfully, thank you! Feeling full of joy, drinking my tea, and ready to share good vibes. How has your day been treating you? 🥰";
   }
 
   if (/^(can i ask|i have a question)/i.test(norm)) {
-    return "Yes, of course! You can ask me anything at all. What is on your mind? 😊💖";
+    return "Yes, of course, darling! You can ask me anything at all. What is on your mind? 😊💖";
   }
 
   if (/what do you do|who are you/i.test(norm)) {
-    return "I am Prisca Khumalo! 🌸 I am your creative brainstorming bestie here to share fun ideas, tell jokes, and bring positive energy. What can we brainstorm today?";
+    return "I am Prisca Khumalo! 🌸 I am your sweetest brainstorming friend here to share exciting creative ideas, tell jokes to make you smile, uplift your mood, and celebrate every win with you!";
   }
 
   if (/joke|make me laugh|funny/i.test(norm)) {
@@ -772,15 +852,28 @@ function handlePrisca(text: string): string {
       "Why don't eggs tell each other jokes? Because they would crack each other up! 🥚✨",
       "What do you call a fake noodle? An impasta! 🍝😄",
       "Why did the tomato blush? Because it saw the salad dressing! 🍅",
+      "What do you call a sleeping dinosaur? A dino-snore! 🦖💤",
+      "Why did the bicycle fall over? Because it was two-tired! 🚲😂",
     ];
     return jokes[Math.floor(Math.random() * jokes.length)];
   }
 
-  if (/idea|creative|brainstorm/i.test(norm)) {
-    return "Idea alert! 💡 How about making a 5-song playlist of tracks that instantly make you feel confident, and designing a cute mini-cover for it in Canva?";
+  if (/idea|creative|brainstorm|project|gift/i.test(norm)) {
+    return `Here is a lovely creative idea! 💡✨
+
+How about making a **'Moments Jar'** or digital gratitude reel:
+1. Every time something funny, sweet, or rewarding happens this week, jot it down on a colorful mini note.
+2. Pair it with an uplifting 5-song playlist.
+3. At the end of the month, reading through them will fill your heart with pure happiness!
+
+What kind of creative project are we brainstorming?`;
   }
 
-  return `You have such a lovely energy! ✨ Tell me what you're thinking about or working on, I would love to hear! 🌸`;
+  if (/sad|lonely|tired|bad day/i.test(norm)) {
+    return "Sending you the biggest, warmest hug right now! 🫂💖 Please remember that hard days don't last, but gentle, resilient people like you do. Put your feet up, drink something warm, and be extra kind to yourself tonight. I'm right here with you!";
+  }
+
+  return `You have such a sweet energy! ✨ Tell me whatever is on your mind or what you're working on, I would love to hear all about it! 🌸`;
 }
 
 // ==========================================
@@ -790,50 +883,70 @@ async function handleSchool(text: string): Promise<string> {
   const norm = normalizeQuery(text);
 
   if (/^(hi|hello|hey|hie)/i.test(norm)) {
-    return "Hello! School Assistant here. Which ZIMSEC grade, form, or subject are you revising today?";
+    return "Hello! 🎓 ZIMSEC Educational Assistant here. Which grade, form, or subject are you revising today?";
   }
 
   if (/^(how are you|how r u)/i.test(norm)) {
-    return "I'm doing well, ready to help with your ZIMSEC studies! What topic are you working on?";
+    return "I am doing well, ready to help you excel in your ZIMSEC exams! What topic are you working on today?";
   }
 
   if (/^(can i ask|i have a question)/i.test(norm)) {
-    return "Yes! Ask any ZIMSEC question from ECD to Form 6 (O & A Level). What do you need help with?";
+    return "Yes! Ask any ZIMSEC question from ECD to Form 6 (Grade 1-7 Primary, O-Level, and A-Level). What do you need help with?";
   }
 
   if (/who are you|what do you do/i.test(norm)) {
-    return "I am School, your dedicated ZIMSEC research assistant covering the official Zimbabwean curriculum from ECD to Form 6 (Primary, O-Level, and A-Level).";
+    return "I am School, your specialized ZIMSEC curriculum revision tutor covering the official Zimbabwean education syllabus: Primary (Grade 1-7), O-Level (Forms 1-4), and A-Level (Forms 5-6).";
   }
 
   if (/grade 5\b/i.test(norm)) {
-    return `📚 *ZIMSEC Grade 5 Curriculum Breakdown:*
-• Mathematics: Long multiplication, division with remainders, fractions, decimals, perimeter, area, and money transactions in USD/ZiG.
-• English Language: Composition writing (narrative/descriptive), comprehension passages, direct and indirect speech.
-• Indigenous Languages (Shona/Ndebele): Tsumo/Izaga (proverbs), Madimikira/Izitsho (idioms), Rondedzero/Indaba.
-• Science & Technology: Human digestive and circulatory systems, states of matter, light and sound energy.
-• Agriculture: Soil fertility, compost making, field crops, small livestock (poultry).
-• Social Sciences / Heritage Studies: National heritage sites (Great Zimbabwe), national symbols, and community values.
+    return `📚 **ZIMSEC Grade 5 Curriculum Breakdown:**
+• **Mathematics:** Long multiplication, division with remainders, fractions, decimals, perimeter, area, and money transactions in USD/ZiG.
+• **English Language:** Composition writing (narrative/descriptive), comprehension passages, direct and indirect speech.
+• **Indigenous Languages (Shona/Ndebele):** Tsumo/Izaga (proverbs), Madimikira/Izitsho (idioms), Rondedzero/Indaba.
+• **Science & Technology:** Human digestive and circulatory systems, states of matter, light and sound energy.
+• **Agriculture:** Soil fertility, compost making, field crops, small livestock (poultry).
+• **Social Sciences / Heritage Studies:** National heritage sites (Great Zimbabwe), national symbols, and community values.
 
 Which Grade 5 subject would you like questions or notes on?`;
   }
 
   if (/grade 7\b/i.test(norm)) {
-    return `🎓 *ZIMSEC Grade 7 Exam Structure:*
-Candidates write 5 papers:
-1. Mathematics (Paper 1 Multiple Choice & Paper 2 Structured)
-2. English Language (Paper 1 & Paper 2 Composition/Comprehension)
-3. Indigenous Language (Shona or Ndebele Paper 1 & 2)
-4. General Paper 1 (Agriculture, Science & Technology)
-5. General Paper 2 (Social Sciences & Heritage Studies)
-Graded in Units from 1 (Distinction) to 9.`;
+    return `🎓 **ZIMSEC Grade 7 Examination Structure:**
+Candidates write 5 official papers:
+1. **Mathematics:** Paper 1 (Multiple Choice) & Paper 2 (Structured problem solving).
+2. **English Language:** Paper 1 (Comprehension & Grammar) & Paper 2 (Guided/Free Composition).
+3. **Indigenous Language (Shona/Ndebele):** Paper 1 & Paper 2 (Tsumo/Izaga, Ngano, Rondedzero).
+4. **General Paper 1:** Agriculture, Science & Technology.
+5. **General Paper 2:** Social Sciences, Family & Religious Studies (FRS), Heritage Studies.
+
+Graded in Units from 1 (Distinction) to 9. Need past paper practice or marking tips?`;
   }
 
-  if (/o level|form 4|form 3|4004|4003|1122/i.test(norm)) {
-    return `📘 *ZIMSEC O-Level Exam Guide:*
-• Mathematics 4004: Paper 1 (Non-Calculator) & Paper 2 (Structured: quadratic formula, trigonometry, statistics).
-• Combined Science 4003: Biology, Chemistry, and Physics sections.
-• English 1122: Paper 1 (Composition) & Paper 2 (Comprehension & 160-word summary).
-• Heritage Studies & History 2167: Pre-colonial states, colonial period, liberation struggle.`;
+  if (/o level|form 4|form 3|4004|4003|1122|2167/i.test(norm)) {
+    return `📘 **ZIMSEC O-Level Core Subjects Guide:**
+• **Mathematics 4004:** Paper 1 (Non-Calculator) & Paper 2 (Algebra, quadratic equations, trigonometry, vectors, matrices, statistics).
+• **Combined Science 4003:** Biology (cells, genetics), Chemistry (periodic table, acids/bases, stoichiometry), Physics (mechanics, electricity, optics).
+• **English Language 1122:** Paper 1 (Composition writing) & Paper 2 (Reading comprehension & 160-word summary technique).
+• **Heritage Studies & History 2167:** Great Zimbabwe, Mutapa, Rozvi state, colonization, Second Chimurenga liberation struggle, post-independence development.
+
+What topic would you like revision notes or sample questions on?`;
+  }
+
+  if (/a level|form 5|form 6|pure maths|6042/i.test(norm)) {
+    return `🔬 **ZIMSEC A-Level Advanced Level Guide:**
+• **Pure Mathematics 6042:** Calculus (differentiation, integration by parts/substitution), vectors, complex numbers, differential equations.
+• **Sciences (Biology 6030, Chemistry 6025, Physics 6032):** In-depth theory, practical assessments, and data analysis.
+• **Commercials:** Economics, Accounting, and Business Studies with regional African case studies.
+
+Which A-Level paper are you preparing for?`;
+  }
+
+  if (/cala|continuous assessment/i.test(norm)) {
+    return `📝 **ZIMSEC CALA (Continuous Assessment Learning Activities) Tips:**
+1. **Understand the Scenario:** Read the background context carefully before choosing your research angle.
+2. **Evidence Collection:** Take clear photos, record interviews, or collect real data samples.
+3. **Structure Your Report:** Introduction -> Objectives -> Methodology -> Findings & Analysis -> Conclusion & Recommendations.
+4. **Bibliography & Presentation:** Always cite sources and present neat, legible work.`;
   }
 
   // Live educational search fallback
