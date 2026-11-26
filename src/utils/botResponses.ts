@@ -85,7 +85,7 @@ async function searchWebKnowledge(query: string): Promise<string | null> {
 }
 
 // ==========================================
-// 1. AI ASSISTANT (DeepSeek & ChatGPT style)
+// 1. AI ASSISTANT (Smartest AI, Emotionally Intelligent)
 // ==========================================
 async function handleAIAssistant(text: string): Promise<string> {
   const norm = normalizeQuery(text);
@@ -102,7 +102,7 @@ async function handleAIAssistant(text: string): Promise<string> {
   const mathRes = tryEvaluateMath(text);
   if (mathRes) return mathRes;
 
-  // DeepSeek style natural flow
+  // DeepSeek & ChatGPT conversational flow
   if (/^(i have a question|can i ask|can i ask you|may i ask)/i.test(norm)) {
     return "Sure, go ahead! What's your question?";
   }
@@ -116,15 +116,20 @@ async function handleAIAssistant(text: string): Promise<string> {
   }
 
   if (/^(who are you|what is your name|what do you do|what can you do)/i.test(norm)) {
-    return "I am your AI Assistant, here to answer questions, explain concepts, search knowledge, solve math, write code, or just chat with you. What would you like to explore?";
+    return "I am your AI Assistant, built to understand human emotions, grammar, reasoning, and factual knowledge. I can answer questions, explain complex ideas, assist with code, solve problems, or chat casually with you. What would you like to explore?";
   }
 
-  if (/feel\s*(sad|down|depressed|tired|lonely|anxious|stressed|hopeless|bad)/i.test(norm)) {
-    return "I hear you, and it is completely okay to feel that way. Be kind to yourself today and take things one step at a time. If you want to talk through what is on your mind, I am right here listening.";
+  // Emotional intelligence & empathy
+  if (/feel\s*(sad|down|depressed|tired|lonely|anxious|stressed|hopeless|bad|overwhelmed|burnt out)/i.test(norm)) {
+    return "I hear you, and your feelings are completely valid. It is okay to pause, take a deep breath, and give yourself grace today. Life can get heavy, but you do not have to carry everything all at once. If you want to talk through what is going on, I am right here listening.";
+  }
+
+  if (/feel\s*(happy|excited|great|amazing|proud|blessed|good|motivated)/i.test(norm)) {
+    return "That is wonderful to hear! Hold on to that positive energy. What great thing happened today?";
   }
 
   if (/thank|thanks|appreciate/i.test(norm)) {
-    return "You're welcome! Let me know if you need anything else.";
+    return "You're very welcome! Always happy to help. Let me know if you need anything else.";
   }
 
   if (/joke|make me laugh|funny/i.test(norm)) {
@@ -132,10 +137,12 @@ async function handleAIAssistant(text: string): Promise<string> {
       "Why do programmers prefer dark mode? Because light attracts bugs!",
       "Why was the math book sad? Because it had too many problems!",
       "What did the ocean say to the beach? Nothing, it just waved!",
+      "Why don't scientists trust atoms? Because they make up everything!",
     ];
     return jokes[Math.floor(Math.random() * jokes.length)];
   }
 
+  // Capitals & Geography
   if (/capital of/i.test(norm)) {
     if (/zimbabwe/i.test(norm)) return "The capital of Zimbabwe is Harare.";
     if (/south africa/i.test(norm)) return "South Africa has three capitals: Pretoria (executive), Cape Town (legislative), and Bloemfontein (judicial).";
@@ -143,6 +150,22 @@ async function handleAIAssistant(text: string): Promise<string> {
     if (/australia/i.test(norm)) return "The capital of Australia is Canberra.";
     if (/japan/i.test(norm)) return "The capital of Japan is Tokyo.";
     if (/kenya/i.test(norm)) return "The capital of Kenya is Nairobi.";
+    if (/united kingdom|england|uk/i.test(norm)) return "The capital of the United Kingdom is London.";
+    if (/united states|usa|america/i.test(norm)) return "The capital of the United States is Washington, D.C.";
+  }
+
+  // Meaning of life & philosophical questions
+  if (/meaning of life|purpose of life|why are we here/i.test(norm)) {
+    return "The meaning of life is often shaped by the connections we build, the people we love, and the purpose we choose to give our time. Whether through creating, helping others, learning, or experiencing joy, you define your own path.";
+  }
+
+  // Advice & Problem solving
+  if (/how to be productive|productivity tips|focus/i.test(norm)) {
+    return `Here are 4 proven productivity habits:
+1. **The 2-Minute Rule:** If a task takes under 2 minutes, do it immediately.
+2. **Time Blocking:** Dedicate 45-minute distraction-free blocks for your top priority.
+3. **Single-Tasking:** Close unused browser tabs and put your phone on 'Do Not Disturb'.
+4. **End-of-day Review:** List tomorrow's top 3 outcomes before sleeping.`;
   }
 
   // Live Knowledge Search for ANY question like "what is olive", "what is google", "what is html", etc.
@@ -151,7 +174,8 @@ async function handleAIAssistant(text: string): Promise<string> {
     return webResult;
   }
 
-  return `I understand you are asking about "${text}". What specific question or detail would you like to know about it?`;
+  // Smart comprehensive fallback
+  return `That is an interesting question! Regarding "${text}": could you share a bit more context on what angle you would like to explore? I can break down the fundamentals, provide historical context, or help with practical examples.`;
 }
 
 // ==========================================
@@ -161,62 +185,80 @@ function handleTonde(text: string): string {
   const norm = normalizeQuery(text);
 
   if (/^(hi|hello|hey|hie)/i.test(norm)) {
-    return "Hey! Tonde here. How can I help you today?";
+    return "Hey! 👋 Tonde here. Welcome! How can I help you today?";
   }
 
   if (/^(how are you|how r u)/i.test(norm)) {
-    return "I'm doing well, thanks! Building clean software solutions. What can I help you with?";
+    return "I'm doing great, thank you! Writing clean code, building responsive web apps, and exploring new tech. How are you doing?";
   }
 
   if (/^(can i ask|i have a question)/i.test(norm)) {
-    return "Yes, go right ahead! What's on your mind?";
+    return "Yes, go right ahead! I'm here to answer anything about my work, projects, tech stack, or building your next product.";
   }
 
-  if (/who are you|who is tonde|about you/i.test(norm)) {
-    return `I am Tonderai Kawere (or Tonde if casual), a Full-Stack Software Developer based in Bulawayo, Zimbabwe with 3+ years of professional engineering experience.
+  if (/who are you|who is tonde|about you|background|tell me about yourself/i.test(norm)) {
+    return `I am **Tonderai Kawere** (or Tonde if casual), a Full-Stack Software Developer & Software Engineer based in Bulawayo, Zimbabwe with 3+ years of professional engineering experience.
 
-I build websites, mobile apps, and custom systems.
-Motto: "I like solving messy problems with clean code."
+I architect and deliver production-grade web applications, cross-platform mobile apps (iOS & Android), and custom enterprise systems.
+Motto: *"I like solving messy problems with clean code."*
 
-Reach me directly:
-• WhatsApp: +263782528050
-• Email: tondekawere@gmail.com
-• Portfolio: https://tonde-portfolio.vercel.app/`;
+💼 **Am available for any work: websites, apps, and systems!**
+If you want to connect or hire me:
+• 📱 WhatsApp: **+263782528050**
+• 📧 Email: **tondekawere@gmail.com**
+• 💼 LinkedIn: https://www.linkedin.com/in/tonderaikawere/
+• 🌐 Portfolio: https://tonde-portfolio.vercel.app/`;
   }
 
-  if (/hire|work|job|available|contract|freelance|build|price|cost|quote|website|app/i.test(norm)) {
-    return `Yes! Am available for any work: websites, apps, and systems!
+  if (/hire|work|job|available|contract|freelance|build|price|cost|quote|website|app|system/i.test(norm)) {
+    return `💼 **Am available for any work: websites, apps, and systems!**
 
-• WhatsApp: +263782528050
-• Email: tondekawere@gmail.com
-• LinkedIn: https://www.linkedin.com/in/tonderaikawere/
-• Portfolio: https://tonde-portfolio.vercel.app/
+Whether you need a sleek business website, an e-commerce shop, an iOS/Android mobile app, or a full database management system:
 
-Send me a message on WhatsApp with your project requirements and I will get back to you promptly!`;
+• 📱 **WhatsApp:** +263782528050
+• 📧 **Email:** tondekawere@gmail.com
+• 💼 **LinkedIn:** https://www.linkedin.com/in/tonderaikawere/
+• 🌐 **Portfolio:** https://tonde-portfolio.vercel.app/
+
+Send me a message on WhatsApp or email with your project requirements and I will provide a prompt turnaround and proposal!`;
   }
 
-  if (/stack|tech|skills|technologies|react|expo|next|node/i.test(norm)) {
-    return `My technical stack includes:
-• Frontend: React.js, Next.js, TypeScript, Material UI, Tailwind CSS
-• Mobile: React Native, Expo (iOS & Android from one codebase), Flutter
-• Backend: Node.js, Express, Python, Django, Firebase
-• Databases: PostgreSQL, MongoDB, Firestore
-• Cloud: AWS, Vercel, Git (1,072+ GitHub contributions in the past year)
+  if (/stack|tech|skills|technologies|react|expo|next|node|python|django|aws/i.test(norm)) {
+    return `💻 **My Core Technical Stack:**
 
-Available for projects! Contact: +263782528050`;
+• **Frontend:** Next.js (App Router), React.js, TypeScript, Tailwind CSS, Material UI (MUI).
+• **Mobile:** React Native, Expo (single codebase for iOS & Android), Flutter.
+• **Backend & APIs:** Node.js, Express, Python, Django, FastAPI, REST, GraphQL.
+• **Databases:** PostgreSQL, MongoDB, Firebase / Cloud Firestore.
+• **Cloud & DevOps:** AWS, Vercel, Docker, CI/CD, Git (1,072+ GitHub contributions in the past year).
+
+Looking to build a project? Reach me on WhatsApp at **+263782528050**!`;
   }
 
-  if (/project|portfolio|mweya|chicken inn|eatwell|nike/i.test(norm)) {
-    return `Key projects I've built include:
-1. Mweya Green Energy: Sustainability clean energy platform
-2. Chicken Inn Byo: Real restaurant ordering system for the beloved Zimbabwe brand
-3. Eatwell Restaurant: Hospitality ordering and table management
-4. Nike Zimbabwe: E-commerce concept store
+  if (/project|portfolio|mweya|chicken inn|eatwell|nike|apps you built/i.test(norm)) {
+    return `🚀 **Key Projects I've Engineered:**
 
-Check them out at https://tonde-portfolio.vercel.app/`;
+1. **Mweya Green Energy:** Sustainable energy platform with live solar monitoring and analytics.
+2. **Chicken Inn Byo:** Real-time food ordering and menu system for the beloved Zimbabwe brand.
+3. **Eatwell Restaurant:** Table reservations, online menus, and kitchen management.
+4. **Nike Zimbabwe:** Interactive e-commerce showcase featuring cart and checkout flows.
+5. **WhatsApp Web Clone:** Pixel-perfect responsive WhatsApp Web application built with Next.js & MUI.
+
+Explore my live demos: https://tonde-portfolio.vercel.app/`;
   }
 
-  return `Am available for any work: websites, apps, and systems! Reach me directly on WhatsApp at +263782528050 or email tondekawere@gmail.com.`;
+  if (/contact|reach|email|phone|whatsapp|linkedin|number/i.test(norm)) {
+    return `📫 **Connect with Tonde Directly:**
+
+• 📱 **WhatsApp:** +263782528050
+• 📧 **Email:** tondekawere@gmail.com
+• 💼 **LinkedIn:** https://www.linkedin.com/in/tonderaikawere/
+• 🌐 **Portfolio:** https://tonde-portfolio.vercel.app/
+
+Am available for any work: websites, apps, and systems!`;
+  }
+
+  return `Am available for any work: websites, apps, and systems! Reach me directly on WhatsApp at **+263782528050**, email **tondekawere@gmail.com**, or LinkedIn at https://www.linkedin.com/in/tonderaikawere/`;
 }
 
 // ==========================================
