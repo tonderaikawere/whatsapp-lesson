@@ -430,6 +430,55 @@ Explore more case studies on our site: https://kawerifytech.com!`;
 We write clean, production-grade, scalable code. Visit https://kawerifytech.com or reach our CTO directly at +263 71 626 4988!`;
   }
 
+  // Maintenance, Redesign & Support
+  if (/(maintenance|support|redesign|update my website|fix my website|revamp)/i.test(norm)) {
+    return `🛠️ **Website Maintenance & Redesign Services:**
+
+Yes! Kawerify Tech provides end-to-end support and modern redesigns:
+• Upgrading old legacy websites to fast, mobile-friendly Next.js/React applications.
+• Bug fixes, performance tuning, and SSL/HTTPS security certificates.
+• Monthly maintenance packages starting from **$50/month** (backups, updates, uptime monitoring).
+
+Share your current website link or requirements with us on WhatsApp at **+263 71 626 4988**!`;
+  }
+
+  // Domain & Hosting
+  if (/(domain|hosting|server|cpanel|cloud|vps|ssl)/i.test(norm)) {
+    return `🌐 **Domain Registration & Cloud Hosting:**
+
+We handle complete infrastructure setup so you don't have to worry about the technical details:
+• .co.zw, .com, .org, and global domain registration.
+• Ultra-fast high-availability cloud hosting with automated SSL security certificates.
+• Custom business emails (e.g. info@yourcompany.com).
+
+Included with our website packages or available standalone! Contact: **+263 71 626 4988**.`;
+  }
+
+  // Why choose Kawerify Tech
+  if (/(why choose|why kawerify|benefits|advantage|guarantee)/i.test(norm)) {
+    return `🏆 **Why Businesses Choose Kawerify Tech (kawerifytech.com):**
+
+1. **Lightning Speed:** Clean, modern code (React & Next.js) that loads in under 1 second.
+2. **Transparent Milestone Pricing:** Clear deliverables, no hidden fees, and payments tied to progress.
+3. **100% Mobile Responsive:** Optimized across all smartphones, tablets, and desktops.
+4. **Local Presence & Global Standards:** Headquartered in Bulawayo, Zimbabwe with international delivery standards.
+5. **Dedicated Post-Launch Support:** Free 30-day bug warranty and handover training.
+
+Ready to get started? Call or WhatsApp us at **+263 71 626 4988**!`;
+  }
+
+  // Consultation / Discovery call
+  if (/(consultation|meeting|call|book|schedule|talk to someone)/i.test(norm)) {
+    return `📅 **Schedule a Free Project Consultation:**
+
+We'd love to discuss your project! You can connect with our team directly:
+• 📱 **WhatsApp / Call:** +263 71 626 4988
+• 📧 **Email:** contact@kawerifytech.com
+• 📍 **In-person (Bulawayo):** Kawerify Tech Office, Gramps Way, Mbundane, Bulawayo
+
+Let us know what day and time works best for you!`;
+  }
+
   return `Welcome to **Kawerify Tech**! 🏢🚀
 
 I am the Kawerify Tech Admin. We engineer high-performance custom websites (from $300), cross-platform mobile apps (from $800), and business systems.
