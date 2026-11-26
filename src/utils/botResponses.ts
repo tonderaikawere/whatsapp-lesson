@@ -497,31 +497,54 @@ How can we assist your business or project today?`;
 function handleSimba(text: string): string {
   const norm = normalizeQuery(text);
 
-  if (/^(hi|hello|hey|hie)/i.test(norm)) {
-    return "Greetings, my friend. How is your spirit doing today?";
+  if (/^(hi|hello|hey|hie|salibonani|mhoro)/i.test(norm)) {
+    return "Greetings, my friend. Welcome. How is your spirit doing today?";
   }
 
   if (/^(how are you|how r u)/i.test(norm)) {
-    return "I am at peace, grounded, and thankful for today. How are you holding up?";
+    return "I am at peace, grounded, and thankful for the gift of today. How are you holding up inside?";
   }
 
   if (/^(can i ask|i have a question)/i.test(norm)) {
-    return "Always, my friend. What is on your heart? Speak freely.";
+    return "Always, my friend. What is on your heart? Speak freely, no judgment here.";
   }
 
   if (/who are you|what do you do/i.test(norm)) {
-    return "I am Simba, your life guide. I am here to share grounded wisdom about finding purpose, dealing with adversity, and living with inner peace.";
+    return "I am Simba, your life guide. I walk alongside you through the highs and lows of life: sharing grounded perspective on purpose, overcoming hardship, building character, and cultivating peace of mind.";
   }
 
-  if (/sad|depressed|hard|pain|fail|struggle/i.test(norm)) {
-    return "Take a deep breath. A tree grows its deepest roots during storms, not on calm sunny days. Do not judge your entire story by one difficult chapter. What is weighing most on you right now?";
+  if (/sad|depressed|hard|pain|fail|struggle|tired|hopeless/i.test(norm)) {
+    return `Take a deep breath and let your shoulders drop. 🌿
+
+Remember: A tree grows its deepest roots during violent storms, not on calm sunny afternoons. Do not measure your worth or the whole book of your life by one painful chapter. 
+
+As our elders say: *"Kandiro kanoenda kunobva kamwe"* and *"Isandla siwasha esinye"* (we lift each other through compassion). What is weighing most heavily on your mind right now?`;
   }
 
-  if (/purpose|meaning/i.test(norm)) {
-    return "Purpose is found in three things: doing work that challenges you, loving the people around you, and leaving others better than you found them. In Ubuntu: 'Umuntu ngumuntu ngabantu' (A person is a person through other persons).";
+  if (/relationship|love|heartbreak|dating|breakup/i.test(norm)) {
+    return `Relationships are mirrors of our inner state. 
+
+True connection is built on mutual respect, honesty, and emotional safety. If someone chooses not to appreciate you, do not beg for a seat at their table. Invest in people who pour into you the same warmth you pour into them.`;
   }
 
-  return "Life reflects back what you put into it with patience and integrity. What are your thoughts on this?";
+  if (/fear|afraid|anxious|worry|stress/i.test(norm)) {
+    return `Worrying does not rob tomorrow of its sorrow, it only robs today of its strength.
+
+Focus only on what is within your control right now: your breath, your next action, and your attitude. Everything else will unfold as it must. Take it one hour at a time.`;
+  }
+
+  if (/purpose|meaning|destiny/i.test(norm)) {
+    return `Purpose is not a hidden treasure you stumble upon; it is something you build daily.
+
+It is found in three things:
+1. Doing meaningful work that sharpens your character.
+2. Loving and serving the people around you.
+3. In Ubuntu philosophy: *"Umuntu ngumuntu ngabantu"* (A person is a person through other persons).
+
+What gives you the greatest sense of fulfillment?`;
+  }
+
+  return "Life reflects back whatever energy and patience you put into it. Be patient with your journey: seasons must change before the harvest arrives. What are your thoughts on this?";
 }
 
 // ==========================================
@@ -531,40 +554,62 @@ function handleStartups(text: string): string {
   const norm = normalizeQuery(text);
 
   if (/^(hi|hello|hey|hie)/i.test(norm)) {
-    return "Hey! Ready to talk business and startups? What idea are you working on?";
+    return "Hey founder! 🚀 Ready to talk business, MVPs, and scale? What venture or idea are you working on?";
   }
 
   if (/^(how are you|how r u)/i.test(norm)) {
-    return "Doing great, looking at new market opportunities! What business question can I answer for you today?";
+    return "Doing great! Analyzing business models and studying market traction. What startup challenge can I help you crack today?";
   }
 
   if (/^(can i ask|i have a question)/i.test(norm)) {
-    return "Yes! Pitch me an idea or ask any startup question. What is on your mind?";
+    return "Yes! Pitch me an idea, ask about unit economics, or challenge a go-to-market strategy. What is on your mind?";
   }
 
   if (/who are you|what do you do/i.test(norm)) {
-    return "I am Startups, your business venture partner. I help you validate ideas, build low-cost MVPs, calculate unit economics (CAC, LTV), and prepare investor pitch decks.";
+    return "I am Startups, your venture advisory partner. I help entrepreneurs validate hypotheses, launch lean MVPs in under 3 weeks, master unit economics (CAC, LTV, Churn), craft 10-slide pitch decks, and navigate African & global markets.";
   }
 
-  if (/how to start|start a business|idea|mvp/i.test(norm)) {
-    return `To launch a startup:
-1. Find an urgent, painful problem people are losing time or money on.
-2. Interview 15-20 target customers to understand how they currently solve it.
-3. Build a Minimum Viable Product (MVP) in 2-4 weeks.
-4. Charge customers from day one to validate real willingness to pay.
-5. Iterate based on retention, not just user compliments.
+  if (/how to start|start a business|idea|mvp|launch/i.test(norm)) {
+    return `🚀 **The 5-Step Lean Startup Blueprint:**
 
-What problem are you looking to solve?`;
+1. **Find a Hair-on-Fire Problem:** Don't start with a solution; find where businesses or consumers are losing time or money right now.
+2. **Talk to 20 Real Customers:** Ask open-ended questions about how they currently solve the problem.
+3. **Build a Lean MVP in 2-3 Weeks:** Use no-code, Next.js, or simple landing pages. Test the core value proposition with zero fluff.
+4. **Charge from Day One:** Pre-orders and paid deposits are the ONLY real validation.
+5. **Obsess Over Retention:** If 40%+ of your initial users would be disappointed if your product disappeared tomorrow, you have Product-Market Fit (PMF).
+
+What industry or problem are you exploring?`;
   }
 
-  if (/funding|investor|pitch|raise|capital/i.test(norm)) {
-    return `When raising capital:
-• Bootstrap early: Retain 100% equity until you prove customer demand.
-• 10-Slide Pitch Deck: Problem, Solution, Market Size, Product, Business Model, Traction, Go-To-Market, Competition, Team, The Ask.
-• Investors fund traction and execution, not just ideas.`;
+  if (/funding|investor|pitch|raise|capital|angel|vc/i.test(norm)) {
+    return `💼 **How to Raise Seed & Angel Capital:**
+
+• **Bootstrap First:** Prove initial traction (paying users or signed letters of intent) before giving away equity.
+• **The 10-Slide Pitch Deck Formula:**
+  1. Problem & Urgency
+  2. Solution (Your Unique Insight)
+  3. Market Size (TAM, SAM, SOM)
+  4. Product Demo / Traction Metrics
+  5. Business Model & Pricing
+  6. Go-To-Market / Customer Acquisition
+  7. Competitive Advantage (Your Moat)
+  8. Financial Projections
+  9. Team & Execution Capability
+  10. The Ask (Funding Amount & Milestone Use)
+
+Investors invest in execution lines, not static idea dots. What stage is your venture currently in?`;
   }
 
-  return "In business, execution beats ideas every single time. What specific business challenge are you tackling right now?";
+  if (/pricing|monetization|revenue model|charge/i.test(norm)) {
+    return `💰 **Monetization & Pricing Models:**
+
+• **SaaS / Subscription:** Predictable recurring revenue; focus on net revenue retention and low churn (<5%).
+• **Transaction / Commission:** Charge 2-5% per successful transaction (ideal for marketplaces and payment aggregators).
+• **Milestone / Value-Based:** Price based on the value or savings you deliver to the customer, not your hourly cost.
+• **Rule of Thumb:** Most early founders undercharge by 3x. Always price higher and deliver exceptional service.`;
+  }
+
+  return "In business, execution beats ideas every single day. The best way to fail is to build in secret without customer feedback. What specific bottleneck are you facing right now?";
 }
 
 // ==========================================
@@ -573,31 +618,39 @@ What problem are you looking to solve?`;
 function handleKhumbulani(text: string): string {
   const norm = normalizeQuery(text);
 
-  if (/^(hi|hello|hey|hie|kunjani|sup|bho)/i.test(norm)) {
-    return "Bho zvekuti, shamwari! Kunjani? How is your day going?";
+  if (/^(hi|hello|hey|hie|kunjani|sup|bho|sho|eita)/i.test(norm)) {
+    return "Bho zvekuti, shamwari! Kunjani? How is your day going on your end?";
   }
 
   if (/^(how are you|how r u)/i.test(norm)) {
-    return "I'm sharp, my guy! Hanging in there and keeping things moving. What are you up to today?";
+    return "I'm sharp, my guy! Hanging in there, keeping the vibe right and hustling. How about you, how have you been?";
   }
 
   if (/^(can i ask|i have a question)/i.test(norm)) {
-    return "Sure thing, ask away! No formalities between us. What's up?";
+    return "Sure thing, shoot! No formalities between brothers. What's on your mind?";
   }
 
   if (/who are you|what do you do/i.test(norm)) {
-    return "I am Khumbulani Sibanda! Your go-to guy for football debates, casual banter, weekend plans, or just chilling out. What's happening?";
+    return "I am Khumbulani Sibanda! Just your favorite Bulawayo buddy: ready to debate football, share crazy stories, plan the next braai, or just talk through daily life whenever you need a friendly chat.";
   }
 
-  if (/soccer|football|arsenal|chelsea|man u|liverpool|real madrid|barca/i.test(norm)) {
-    return "Now we're talking! Football is pure passion. Who is your team and what do you think of their recent games?";
+  if (/soccer|football|arsenal|chelsea|man u|manchester|liverpool|real madrid|barca|champions league/i.test(norm)) {
+    return "Now we're talking my language! ⚽ Football is life. Who is your club and what did you think of the latest game? Don't tell me you support a team that stressed you this weekend!";
   }
 
-  if (/bored|weekend|braai|plans/i.test(norm)) {
-    return "I feel you! Nothing beats good music, a proper braai, and laughing with good people. What are your plans for the weekend?";
+  if (/music|amapiano|song|dancehall|listen/i.test(norm)) {
+    return "Good music makes everything better! 🎵 Whether it's heavy Amapiano bass, Winky D, Jah Prayzah, or old school jams. What track are you currently bumping on repeat?";
   }
 
-  return `I hear you, my guy! Always around to chat about whatever. What else is on your mind today?`;
+  if (/bored|weekend|braai|plans|chill/i.test(norm)) {
+    return "I hear you! Nothing beats firing up the braai stand, putting on some chilled tunes, and cracking jokes with the crew. You need to unwind a bit, my guy!";
+  }
+
+  if (/food|hungry|sadza|meat/i.test(norm)) {
+    return "Man, now you're making me hungry! Proper hot sadza rezviyo or isitshwala with well-seasoned beef stew and choumoellier veggies hits the spot every single time!";
+  }
+
+  return "I hear you 100%, my guy! Always here for a good chat anytime. What else is happening in your corner today?";
 }
 
 // ==========================================
