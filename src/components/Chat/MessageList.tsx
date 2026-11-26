@@ -20,6 +20,7 @@ import LockIcon from '@mui/icons-material/Lock';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 import AddReactionOutlinedIcon from '@mui/icons-material/AddReactionOutlined';
 import PlayArrowIcon from '@mui/icons-material/PlayArrow';
+import PauseIcon from '@mui/icons-material/Pause';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import DeleteIcon from '@mui/icons-material/Delete';
 import ReplyIcon from '@mui/icons-material/Reply';
@@ -57,6 +58,19 @@ export default function MessageList({
   const [reactionAnchorEl, setReactionAnchorEl] = useState<null | HTMLElement>(null);
 
   const [copySnackbarOpen, setCopySnackbarOpen] = useState(false);
+  const [playingVoiceId, setPlayingVoiceId] = useState<string | null>(null);
+
+  const toggleVoicePlayback = (id: string) => {
+    if (playingVoiceId === id) {
+      setPlayingVoiceId(null);
+    } else {
+      setPlayingVoiceId(id);
+      // Auto pause after 5 seconds to simulate playback finish
+      setTimeout(() => {
+        setPlayingVoiceId((curr) => (curr === id ? null : curr));
+      }, 5000);
+    }
+  };
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -385,18 +399,19 @@ export default function MessageList({
                 </Box>
               )}
 
-              {/* Voice Note Simulation */}
+              {/* Voice Note Simulation with Interactive Play/Pause */}
               {msg.isVoiceNote ? (
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, minWidth: 200, my: 0.5 }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, minWidth: 210, my: 0.5 }}>
                   <IconButton
                     size="small"
+                    onClick={() => toggleVoicePlayback(msg.id)}
                     sx={{
                       bgcolor: '#00a884',
                       color: '#ffffff',
                       '&:hover': { bgcolor: '#008f6f' },
                     }}
                   >
-                    <PlayArrowIcon fontSize="small" />
+                    {playingVoiceId === msg.id ? <PauseIcon fontSize="small" /> : <PlayArrowIcon fontSize="small" />}
                   </IconButton>
                   <Box sx={{ flex: 1 }}>
                     <Box
@@ -405,22 +420,29 @@ export default function MessageList({
                         bgcolor: mode === 'light' ? '#d1d7db' : '#39464e',
                         borderRadius: 2,
                         position: 'relative',
+                        overflow: 'hidden',
                       }}
                     >
                       <Box
                         sx={{
                           position: 'absolute',
                           left: 0,
-                          width: '45%',
+                          width: playingVoiceId === msg.id ? '100%' : '45%',
                           height: '100%',
                           bgcolor: '#00a884',
                           borderRadius: 2,
+                          transition: playingVoiceId === msg.id ? 'width 5s linear' : 'width 0.2s ease',
                         }}
                       />
                     </Box>
-                    <Typography variant="caption" sx={{ fontSize: '0.7rem', color: 'text.secondary' }}>
-                      {msg.voiceDuration || '0:14'}
-                    </Typography>
+                    <Box sx={{ display: 'flex', justifyContent: 'space-between', mt: 0.3 }}>
+                      <Typography variant="caption" sx={{ fontSize: '0.7rem', color: 'text.secondary' }}>
+                        {playingVoiceId === msg.id ? 'Playing...' : msg.voiceDuration || '0:14'}
+                      </Typography>
+                      <Typography variant="caption" sx={{ fontSize: '0.68rem', color: '#00a884', fontWeight: 600 }}>
+                        Voice
+                      </Typography>
+                    </Box>
                   </Box>
                 </Box>
               ) : (
@@ -509,18 +531,21 @@ export default function MessageList({
                 className="msg-actions"
                 sx={{
                   position: 'absolute',
-                  top: 2,
-                  right: isOut ? 'auto' : -75,
-                  left: isOut ? -75 : 'auto',
+                  top: -12,
+                  right: isOut ? 12 : 'auto',
+                  left: isOut ? 'auto' : 12,
                   display: 'flex',
-                  gap: 0.2,
+                  gap: 0.3,
                   opacity: 0,
-                  transition: 'opacity 0.15s ease',
-                  bgcolor: mode === 'light' ? 'rgba(255,255,255,0.88)' : 'rgba(32,44,51,0.88)',
-                  borderRadius: 2,
-                  px: 0.3,
-                  backdropFilter: 'blur(4px)',
-                  zIndex: 2,
+                  transition: 'opacity 0.15s ease, transform 0.15s ease',
+                  bgcolor: mode === 'light' ? '#ffffff' : '#202c33',
+                  border: '1px solid',
+                  borderColor: 'divider',
+                  borderRadius: 3,
+                  px: 0.4,
+                  py: 0.1,
+                  boxShadow: '0 2px 6px rgba(0,0,0,0.15)',
+                  zIndex: 3,
                 }}
               >
                 <Tooltip title="React">
@@ -545,6 +570,18 @@ export default function MessageList({
                     <ReplyIcon sx={{ fontSize: 16 }} />
                   </IconButton>
                 </Tooltip>
+
+                {msg.text && (
+                  <Tooltip title="Copy">
+                    <IconButton
+                      size="small"
+                      onClick={() => handleCopyText(msg.text || '')}
+                      sx={{ p: 0.3, color: 'text.secondary' }}
+                    >
+                      <ContentCopyIcon sx={{ fontSize: 15 }} />
+                    </IconButton>
+                  </Tooltip>
+                )}
 
                 <Tooltip title="Options">
                   <IconButton
