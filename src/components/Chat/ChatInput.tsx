@@ -137,7 +137,7 @@ export default function ChatInput({
       type: 'contact',
       contactData: {
         name: 'Tonderai Kawere',
-        phone: '+263 77 000 0000 (tonde-portfolio.vercel.app)',
+        phone: '+263782528050 (tondekawere@gmail.com)',
         avatar: '👨‍💻',
       },
     };
