@@ -158,14 +158,31 @@ function ChatAppContent() {
     return true;
   });
 
-  // Sort contacts just like WhatsApp: Pinned chats on top, and sorted by most recent message
+  // Priority order fallback for deterministic tie-breaking (preserves exact WhatsApp user layout)
+  const initialPriorityOrder: Record<string, number> = {
+    'ai-assistant': 1,
+    'tonde': 2,
+    'tonderai-bot': 2,
+    'kawerify-tech': 3,
+    'simba': 4,
+    'startups': 5,
+    'khumbulani-sibanda': 6,
+    'dev': 7,
+    'prisca-khumalo': 8,
+    'school': 9,
+  };
+
+  // Sort contacts just like WhatsApp: Pinned chats on top, active chats jump to top of section
   const sortedContacts = [...filteredContacts].sort((a, b) => {
     if (a.isPinned && !b.isPinned) return -1;
     if (!a.isPinned && b.isPinned) return 1;
 
     const timeA = a.lastMessageTimestamp || 0;
     const timeB = b.lastMessageTimestamp || 0;
-    return timeB - timeA;
+    if (timeB !== timeA) {
+      return timeB - timeA;
+    }
+    return (initialPriorityOrder[a.id] || 99) - (initialPriorityOrder[b.id] || 99);
   });
 
   const handleSelectContact = (contact: Contact) => {

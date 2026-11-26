@@ -51,11 +51,14 @@ export default function ChatList({
         const hasRealMessages = contactMsgs.length > 0;
         const lastMsg = hasRealMessages ? contactMsgs[contactMsgs.length - 1] : null;
 
-        const displayPreview = lastMsg
+        const rawPreview = lastMsg
           ? lastMsg.attachment
             ? `📎 ${lastMsg.attachment.type}`
             : lastMsg.text || 'Attachment'
           : 'No messages here';
+
+        // Strip raw markdown formatting (asterisks, backticks, tildes) for single-line sidebar preview
+        const displayPreview = rawPreview.replace(/[*_~`#]/g, '').replace(/[—–]/g, ':').trim();
 
         const displayTime = lastMsg ? lastMsg.timestamp : '';
         const displayStatus = lastMsg?.isOutgoing ? lastMsg.status : null;
